@@ -37,34 +37,44 @@ cases.forEach((caseElement, index) => {
             return;
         }
 
-        joueur = joueur === "X" ? "O" : "X";
+        // changer de joueur
+        joueur = joueur === "X" ? "O" : "X"; // si joueur est X alors O sinon X
         actu.textContent = "Au tour du joueur " + joueur;
     });
 });
 
 // actu.textContent = "le joueur " + joueur + " à gagner !";
 
-
+// fonction qui verifie si un joueur a gagné
 function verif () {
+    // vérifie si gagner en partiellement valide (au moins 1 des combinaison de la liste 'de toute facon pas possible den avoir plus')
     return gagner.some(combinaison => {
+        // vérifer que tous les cases de la combinaise sont valide
         return combinaison.every(index => {
+            // verifier que la case est égale au joueur courant
             return cases[index].textContent === joueur;
         });
     });
 };
 
+// fonction qui verifie si il y a égalité
 function egalite () {
+    // vérifie toutes les cases
     return[...cases].every(caseElement => {
+        // verifier que la case n'est pas vide
         return caseElement.textContent !== "";
     });
 }
 
+// bouton de réinitialisation
 btn.addEventListener("click", () => {
+    //chaque case redevient vide (contenu et classe)
     cases.forEach(caseElement => {
         caseElement.textContent = "";
         caseElement.classList.remove("X");
         caseElement.classList.remove("O");
     });
+    // réinitialisation le joueur courant et le message de départ
     joueur = "X";
     actu.textContent = "Au tour du joueur " + joueur;
     jeuFini = false;
