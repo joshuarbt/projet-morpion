@@ -1,0 +1,108 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+    background-color: #cdc4bc;
+}
+
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+    transform: scale(1.1);
+}
+.morpion {
+    display: grid;
+    grid-template-columns: repeat(3, 200px);
+    grid-template-rows: repeat(3, 200px);
+    gap: 20px;
+}
+
+.case {
+    height: 200px;
+    width: 200px;
+    background-color: lightgray;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+}
+
+.case:hover {
+    background-color: rgb(181, 182, 183);
+    transform: scale(1.05);
+}
+
+.case.X {
+    color: rgb(7, 7, 67);
+    font-size: 100px;
+    font-weight: bold;
+    background-color: rgb(202, 142, 142);
+}
+.case.O {
+    color: rgb(67, 7, 7);
+    font-size: 100px;
+    font-weight: bold;
+    background-color: rgb(142, 159, 202);
+}
+
+#actu {
+    margin-top: 40px;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+
+@media screen and (max-width: 1080px) {
+    .case {
+        height: 150px;
+        width: 150px;
+    }
+    .morpion {
+        gap: 10px;
+        grid-template-columns: repeat(3, 150px);
+        grid-template-rows: repeat(3, 150px);
+    }   
+    #actu {
+        font-size: 28px;
+    }
+    .case.X {
+        font-size: 80px;
+    }
+    .case.O {
+        font-size: 80px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .case {
+        height: 100px;
+        width: 100px;
+    }
+    .morpion {
+        gap: 10px;
+        grid-template-columns: repeat(3, 100px);
+        grid-template-rows: repeat(3, 100px);
+    }   
+    #actu {
+        font-size: 28px;
+    }
+    .case.X {
+        font-size: 80px;
+    }
+    .case.O {
+        font-size: 80px;
+    }
+}
